@@ -4,56 +4,47 @@
 #include <string_view>
 
 namespace DragonOS::DragonUI {
-
-/**
- * @brief  Semantic role of an accessible UI element.
- *
- * Mirrors the roles exposed through Windows UI Automation so that a future
- * screen-reader / automation bridge can map a DragonUI element directly to
- * an MSAA or UIA control type.
- */
 enum class AccessibilityRole : uint8_t {
     Unknown,
-    Window,        ///< Top-level application window.
-    Dialog,        ///< Modal / modeless dialog surface.
-    Pane,          ///< Generic container / group of controls.
-    Label,         ///< Static descriptive text.
-    Button,        ///< Push button that can be invoked.
-    TextBox,       ///< Editable single-line text field.
-    PasswordBox,   ///< Masked text field.
-    CheckBox,      ///< Two/three state check box.
-    RadioButton,   ///< Mutually exclusive option.
-    ToggleSwitch,  ///< On/off switch.
-    Menu,          ///< Menu container.
-    MenuBar,       ///< Top-level menu bar.
-    MenuItem,      ///< Single menu entry.
-    Tree,          ///< Tree container.
-    TreeItem,      ///< Single tree node.
-    List,          ///< List container.
-    ListItem,      ///< Single list row / cell.
-    Grid,          ///< Grid / data grid container.
-    GridCell,      ///< Single grid cell.
-    ComboBox,      ///< Drop-down selector.
-    ProgressBar,   ///< Progress indicator.
-    Slider,        ///< Range slider.
-    ScrollBar,     ///< Scroll bar.
-    Separator,     ///< Visual divider.
-    Image,         ///< Static image / icon.
-    StatusBar,     ///< Status bar.
-    ToolBar,       ///< Toolbar container.
-    ToolTip,       ///< Tooltip.
-    Hyperlink,     ///< Navigable link.
-    Group,         ///< Group box.
-    Tab,           ///< Tab page.
-    TabItem,       ///< Single tab.
-    TitleBar,      ///< Window title bar.
-    Header,        ///< Column header.
-    Table,         ///< Tabular data.
-    TableRow,      ///< Data row.
-    Notifications, ///< Notification / toast surface.
+    Window,        
+    Dialog,       
+    Pane,        
+    Label,  
+    Button, 
+    TextBox,   
+    PasswordBox, 
+    CheckBox,  
+    RadioButton, 
+    ToggleSwitch,
+    Menu, 
+    MenuBar, 
+    MenuItem, 
+    Tree, 
+    TreeItem,
+    List,  
+    ListItem,  
+    Grid,     
+    GridCell,    
+    ComboBox,  
+    ProgressBar,  
+    Slider,   
+    ScrollBar,   
+    Separator,   
+    Image,       
+    StatusBar,    
+    ToolBar,  
+    ToolTip,    
+    Hyperlink,   
+    Group,      
+    Tab,  
+    TabItem,  
+    TitleBar,   
+    Header,     
+    Table,     
+    TableRow, 
+    Notifications,
 };
 
-/// @brief  Stable, human-readable role name (used by the inspector & tree).
 [[nodiscard]] constexpr std::string_view ToString(AccessibilityRole role) noexcept
 {
     using R = AccessibilityRole;
@@ -101,4 +92,4 @@ enum class AccessibilityRole : uint8_t {
     return "Unknown";
 }
 
-} // namespace DragonOS::DragonUI
+} 

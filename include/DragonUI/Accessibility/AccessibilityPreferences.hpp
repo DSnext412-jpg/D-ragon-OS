@@ -5,19 +5,6 @@
 
 namespace DragonOS::DragonUI {
 
-/**
- * @brief  User accessibility preferences honoured by DragonUI.
- *
- * Supports:
- *   - High-contrast themes      (high-contrast colour scheme)
- *   - Reduced motion            (disable / minimise animations)
- *   - Large fonts / text scale  (scaled typography)
- *   - Screen-reader mode        (route richer notifications)
- *
- * The preference object is owned by AccessibilityManager.  Preference
- * changes are observable via RAII subscriptions so renderers and controls
- * can react immediately (e.g. swap to a high-contrast theme).
- */
 class AccessibilityPreferences final {
 public:
     AccessibilityPreferences() noexcept = default;
@@ -25,29 +12,19 @@ public:
     AccessibilityPreferences(const AccessibilityPreferences&) = delete;
     AccessibilityPreferences& operator=(const AccessibilityPreferences&) = delete;
 
-    // ── High contrast ───────────────────────────────────────────────────
-
     void SetHighContrast(bool enabled) noexcept;
     [[nodiscard]] bool IsHighContrast() const noexcept { return m_highContrast; }
 
-    // ── Reduced motion ──────────────────────────────────────────────────
 
     void SetReducedMotion(bool enabled) noexcept;
     [[nodiscard]] bool IsReducedMotion() const noexcept { return m_reducedMotion; }
 
-    // ── Large fonts / text scale ────────────────────────────────────────
-
-    /// @brief  Text scaling factor (1.0 = normal).  Clamped to [1.0, 2.0].
     void SetTextScale(float scale) noexcept;
     [[nodiscard]] float GetTextScale() const noexcept { return m_textScale; }
     [[nodiscard]] bool IsLargeFonts() const noexcept { return m_textScale > 1.0f; }
 
-    // ── Screen reader ───────────────────────────────────────────────────
-
     void SetScreenReaderActive(bool active) noexcept;
     [[nodiscard]] bool IsScreenReaderActive() const noexcept { return m_screenReader; }
-
-    // ── Observability ───────────────────────────────────────────────────
 
     using ChangedCallback = std::function<void(const AccessibilityPreferences&)>;
 
@@ -108,4 +85,4 @@ private:
     float  m_textScale{ 1.0f };
 };
 
-} // namespace DragonOS::DragonUI
+} 

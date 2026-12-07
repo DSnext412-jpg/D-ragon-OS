@@ -11,33 +11,24 @@ namespace DragonOS::DragonUI {
 
 class Element;
 
-/**
- * @brief  Types of screen-reader / automation events produced by DragonUI.
- *
- * These notifications are framework-internal telemetry.  A future
- * screen-reader bridge can subscribe to an AccessibilityManager's
- * notification hub and translate each event into UIA / MSAA raised events.
- * All events are fired with the affected element (may be null) and an
- * optional string payload.
- */
+
 enum class AccessibilityEvent : uint8_t {
     None,
-    FocusChanged,     ///< Keyboard focus moved to a new element.
-    NameChanged,      ///< The accessible name of an element changed.
-    HelpChanged,      ///< The accessible description changed.
-    ValueChanged,     ///< The element's value / toggle / position changed.
-    PropertyChanged,  ///< A generic state property changed.
-    LiveRegionChanged,///< Announce a live region update (e.g. status text).
-    SelectionChanged, ///< The current selection changed.
-    Show,             ///< An element became visible / a window opened.
-    Hide,             ///< An element became hidden / a window closed.
-    StructuredChanged,///< The accessibility tree structure changed.
-    Alert,            ///< Important alert requiring attention.
-    Invoked,          ///< An invokable control was invoked (e.g. button clicked).
-    Toggled,          ///< A toggle / check control changed state.
-    Expanded,         ///< A node was expanded.
-    Collapsed,        ///< A node was collapsed.
-    AutomationIdChanged, ///< The automation id was assigned / changed.
+    FocusChanged,  
+    NameChanged,     
+    HelpChanged,      
+    ValueChanged,    
+    LiveRegionChanged,
+    SelectionChanged,
+    Show,          
+    Hide,          
+    StructuredChanged,
+    Alert,          
+    Invoked,       
+    Toggled,        
+    Expanded,       
+    Collapsed,       
+    AutomationIdChanged, 
 };
 
 [[nodiscard]] constexpr std::string_view ToString(AccessibilityEvent evt) noexcept
@@ -66,9 +57,6 @@ enum class AccessibilityEvent : uint8_t {
     return "None";
 }
 
-/**
- * @brief  A single accessibility event, ready for a screen-reader bridge.
- */
 struct AccessibilityEventArgs {
     AccessibilityEvent type{ AccessibilityEvent::None };
     Element*           element{};
@@ -78,12 +66,7 @@ struct AccessibilityEventArgs {
     std::wstring_view  value;
 };
 
-/**
- * @brief  Fan-out hub for accessibility listeners.
- *
- * Provides an RAII subscription token so a listener is removed automatically
- * when it goes out of scope (matching the ThemeManager listener pattern).
- */
+
 class AccessibilityNotificationHub final {
 public:
     using Listener = std::function<void(const AccessibilityEventArgs&)>;
@@ -137,7 +120,6 @@ public:
     Subscription Subscribe(Listener listener) noexcept;
     void Publish(const AccessibilityEventArgs& args) noexcept;
 
-    /// @brief  Convenience: publish a simple event for an element.
     void Notify(AccessibilityEvent type, Element* element,
                 std::wstring_view name = {}, std::wstring_view value = {}) noexcept;
 
